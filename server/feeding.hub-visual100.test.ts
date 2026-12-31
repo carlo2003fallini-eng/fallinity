@@ -98,7 +98,7 @@ describe("Hub Alimentazione — sfondi visuali Fase 100", () => {
 
 describe("Hub Alimentazione — whitelist PWA Fase 100", () => {
   it("precarica gli stessi quattro nuovi asset pubblici con cacheversion dedicata", () => {
-    expect(serviceWorker).toContain("fase-104-immagini-mezzi");
+    expect(serviceWorker).toContain("fase-106-rapidi-azienda");
     for (const area of areas) {
       const imageName = serviceWorker.match(
         new RegExp(`feeding-ref100-${area.path}_[0-9a-f]+\\.jpg`)

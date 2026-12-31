@@ -1,3 +1,5 @@
+import { TRPCError } from "@trpc/server";
+import { puoAprire, type Visita } from "../../../shared/aziendaRapidi";
 import type { ActorContext } from "../_core";
 import { coreRepository as repo } from "./repository";
 import { financeRepository } from "../finance/repository";
@@ -53,6 +55,19 @@ export const coreService = {
   async saveCompanyAreasOrder(actor: ActorContext, input: UpdateCompanyAreasOrderInput) {
     await repo.saveCompanyAreasOrder(actor, input.ordine);
     return { ordine: input.ordine, salvato: true as const };
+  },
+
+  async visiteRapide(actor: ActorContext, access: { isCompanyAdmin: boolean; modules: readonly string[] }): Promise<Visita[]> {
+    const rows = await repo.visiteRapide(actor);
+    return rows.filter((row) => puoAprire(row.path, access));
+  },
+
+  async registraVisita(actor: ActorContext, path: string, access: { isCompanyAdmin: boolean; modules: readonly string[] }) {
+    if (!puoAprire(path, access)) {
+      throw new TRPCError({ code: "FORBIDDEN", message: "Collegamento rapido non consentito." });
+    }
+    await repo.registraVisita(actor, path);
+    return { ok: true as const };
   },
 
   /** KPI globali per la dashboard Home (con dati finanziari reali + proposte). */

@@ -19,3 +19,11 @@ La pulizia autorizzata riguarda esclusivamente l’elenco verificato delle 106 a
 ## Immagini dei mezzi in Officina
 
 Le quindici illustrazioni fornite sono le immagini predefinite delle tipologie corrispondenti. Elenco mezzi, dettaglio e Menù operatore devono essere coerenti. La foto personale del singolo mezzo prevale sempre quando disponibile. La rimozione di una foto ripristina l’illustrazione senza creare un nuovo allegato. Nomi, categorie e funzioni del catalogo restano quelli aziendali.
+
+## Icone per rimorchi e attrezzature agricole
+
+In Officina e Menù operatore, distinguere a colpo d’occhio i rimorchi di trasporto dalle attrezzature agricole con due simboli dedicati, anche per i mezzi già registrati. Non coprire le foto personali né sostituire le illustrazioni già riconosciute. Evitare il simbolo del trattore come ripiego per questi due gruppi.
+
+## Accessi rapidi personali nella pagina Azienda
+
+Le quattro aree riordinabili restano invariate. Sotto, una griglia compatta ospita Alimentazione come prima scorciatoia fissa e fino a cinque collegamenti diretti alle sottosezioni operative di Azienda più usate dall’utente nell’azienda attiva. Contano le aperture da qualunque percorso, non solo i tocchi sui tasti rapidi. Le posizioni senza storico sono riempite con suggerimenti utili, senza duplicati e sempre nel rispetto degli accessi. Non ripristinare precedenti elementi grafici presenti nello screenshot. La classifica personale si sincronizza tra dispositivi.

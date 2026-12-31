@@ -7,7 +7,7 @@ export const accessRouter = router({
   me: protectedProcedure.query(async ({ ctx }) => {
     const actor = await getActor(ctx);
     const profile = await accessService.profile(actor, ctx.user!);
-    return { ...profile, user: ctx.user };
+    return { ...profile, user: ctx.user, companyId: actor.companyId };
   }),
   companyUsers: protectedProcedure.query(async ({ ctx }) => {
     const actor = await getActor(ctx);

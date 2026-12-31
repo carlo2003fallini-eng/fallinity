@@ -33,5 +33,12 @@ export const companyAreasOrderScopeInput = z.object({
   scope: z.string().trim().max(64).optional(),
 }).optional();
 
+// Questi ID non selezionano mai lo scope: permettono solo di scartare richieste obsolete.
+export const visiteRapideScopeInput = z.object({
+  companyId: z.string(),
+  userId: z.number().int(),
+});
+export const registraVisitaInput = visiteRapideScopeInput.extend({ path: z.string() });
+
 export type CreateContattoInput = z.infer<typeof createContattoInput>;
 export type UpdateCompanyAreasOrderInput = z.infer<typeof updateCompanyAreasOrderInput>;

@@ -7,6 +7,7 @@ import AppSplash from "./components/AppSplash";
 import PWAController from "./components/PWAController";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import DashboardLayout from "./components/DashboardLayout";
+import { VisiteAzienda } from "./components/azienda/VisiteAzienda";
 import Home from "./pages/Home";
 import Azienda from "./pages/Azienda";
 import Finanza from "./pages/Finanza";
@@ -66,6 +67,7 @@ function Router() {
     <Switch>
       <Route path="/invito/:token" component={Invito} />
       <DashboardLayout>
+        <VisiteAzienda />
         <Switch>
         <Route path="/" component={Home} />
         <Route path="/azienda" component={Azienda} />

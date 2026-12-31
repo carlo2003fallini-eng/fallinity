@@ -1,3 +1,4 @@
+import { NomeMezzo } from "./MezzoIcon";
 import { useLocation } from "wouter";
 import { useOfficinaPermissions } from "./OfficinaLayout";
 import { useRef, useState } from "react";
@@ -149,7 +150,7 @@ export default function MezziTab() {
       {isError ? <button onClick={() => refetch()} className="w-full rounded-xl p-5 text-sm" style={{ color: C.gold }}>Impossibile caricare i mezzi · Riprova</button> : isLoading ? <p className="py-8 text-center text-sm" style={{ color: C.textDim }}>Caricamento…</p> : list.length === 0 ? <div className="rounded-xl border p-6 text-center" style={{ borderColor: C.border, background: C.panel }}><Tractor size={25} className="mx-auto mb-2" style={{ color: C.green }} /><p className="text-sm" style={{ color: C.textDim }}>Nessun mezzo trovato</p>{canEdit && <button onClick={openNew} className="mt-2 min-h-11 text-xs" style={{ color: C.green }}>Crea un nuovo mezzo</button>}</div> : <div className="grid grid-cols-2 gap-3">
         {list.map((m) => { const cfg = STATO_MACCHINA[m.stato] ?? STATO_MACCHINA.operativo; return <button key={m.id} onClick={() => { setDetailId(m.id); setOpenDetail(true); }} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border text-left [overflow-wrap:anywhere] transition-transform active:scale-[0.98]" style={{ borderColor: C.border, background: C.panel }}>
           <div className="relative aspect-[3/2] w-full"><MezzoPhotoImage mezzo={m} /></div>
-          <div className="p-3"><h2 className="text-sm font-bold leading-tight" style={{ color: C.text }}>{m.nome}</h2><p className="mt-1 text-[11px] leading-tight" style={{ color: C.textDim }}>{[m.marca, m.modello].filter(Boolean).join(" ") || m.categoria || "—"}</p><span className="mt-2 inline-block rounded-md px-1.5 py-1 text-[10px] font-semibold" style={{ color: cfg.color, background: C.inner }}>{cfg.label}</span><div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]" style={{ color: C.textDim }}><span className="flex items-center gap-1"><Gauge size={12} />{Number(m.oreMotore) > 0 ? `${Number(m.oreMotore).toLocaleString("it-IT")} h` : Number(m.chilometri) > 0 ? `${Number(m.chilometri).toLocaleString("it-IT")} km` : "Ore n.d."}</span><span>Stato manut. {m.healthScore ?? 100}/100</span></div></div>
+          <div className="p-3"><h2 className="text-sm font-bold leading-tight" style={{ color: C.text }}><NomeMezzo mezzo={m} /></h2><p className="mt-1 text-[11px] leading-tight" style={{ color: C.textDim }}>{[m.marca, m.modello].filter(Boolean).join(" ") || m.categoria || "—"}</p><span className="mt-2 inline-block rounded-md px-1.5 py-1 text-[10px] font-semibold" style={{ color: cfg.color, background: C.inner }}>{cfg.label}</span><div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]" style={{ color: C.textDim }}><span className="flex items-center gap-1"><Gauge size={12} />{Number(m.oreMotore) > 0 ? `${Number(m.oreMotore).toLocaleString("it-IT")} h` : Number(m.chilometri) > 0 ? `${Number(m.chilometri).toLocaleString("it-IT")} km` : "Ore n.d."}</span><span>Stato manut. {m.healthScore ?? 100}/100</span></div></div>
         </button>; })}
       </div>}
 
@@ -164,7 +165,7 @@ export default function MezziTab() {
                 <div className="flex items-start gap-3">
                   <HealthRing score={detail.healthScore ?? 100} size={52} />
                   <div className="flex-1 min-w-0">
-                    <SheetTitle style={{ color: C.text, fontFamily: "var(--font-display)" }}>{detail.nome}</SheetTitle>
+                    <SheetTitle style={{ color: C.text, fontFamily: "var(--font-display)" }}><NomeMezzo mezzo={detail} /></SheetTitle>
                     <p className="text-xs mt-0.5" style={{ color: C.textDim }}>
                       {[detail.marca, detail.modello, detail.anno ? `Anno ${detail.anno}` : null].filter(Boolean).join(" · ") || "—"}
                     </p>

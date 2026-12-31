@@ -1,6 +1,6 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { getDb } from "../../db";
-import { companies, contatti, preferenzeHomeAzienda } from "../../../drizzle/schema";
+import { companies, contatti, preferenzeHomeAzienda, visiteRapideAzienda } from "../../../drizzle/schema";
 import { withCreate, withUpdate, softDeletePayload, type ActorContext } from "../_core";
 
 /** CORE — Repository (company, contatti, conteggi operativi cross-dominio) */
@@ -65,6 +65,37 @@ export const coreRepository = {
       },
     });
     return { success: true as const };
+  },
+
+  async visiteRapide(actor: ActorContext) {
+    const db = await getDb();
+    if (!db) throw new Error("DB non disponibile");
+    return db.select({
+      path: visiteRapideAzienda.path,
+      count: visiteRapideAzienda.count,
+      last: visiteRapideAzienda.last,
+    }).from(visiteRapideAzienda).where(and(
+      eq(visiteRapideAzienda.companyId, actor.companyId),
+      eq(visiteRapideAzienda.userUuid, actor.userUuid),
+      isNull(visiteRapideAzienda.deletedAt),
+    ));
+  },
+
+  async registraVisita(actor: ActorContext, path: string) {
+    const db = await getDb();
+    if (!db) throw new Error("DB non disponibile");
+    const last = Date.now();
+    await db.insert(visiteRapideAzienda).values(withCreate(actor, {
+      userUuid: actor.userUuid, path, count: 1, last,
+    })).onDuplicateKeyUpdate({
+      set: {
+        ...withUpdate(actor, { deletedAt: null, deletedBy: null }),
+        count: sql`${visiteRapideAzienda.count} + 1`,
+        // Richieste concorrenti terminate fuori ordine non arretrano l'ultima apertura.
+        last: sql`GREATEST(${visiteRapideAzienda.last}, ${last})`,
+        version: sql`${visiteRapideAzienda.version} + 1`,
+      },
+    });
   },
 
   /** Conteggio generico multi-tenant su una tabella operativa. */

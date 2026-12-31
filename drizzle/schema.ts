@@ -1,5 +1,6 @@
 import {
   int,
+  bigint,
   mysqlEnum,
   mysqlTable,
   text,
@@ -234,6 +235,21 @@ export const preferenzeHomeAzienda = mysqlTable("preferenzeHomeAzienda", {
 ]);
 export type PreferenzaHomeAzienda = typeof preferenzeHomeAzienda.$inferSelect;
 export type InsertPreferenzaHomeAzienda = typeof preferenzeHomeAzienda.$inferInsert;
+
+// Solo contatori aggregati personali: nessuno storico delle aperture.
+export const visiteRapideAzienda = mysqlTable("visiteRapideAzienda", {
+  id: uuidPk(),
+  companyId: companyRef(),
+  userUuid: varchar("userUuid", { length: 36 }).notNull(),
+  path: varchar("path", { length: 160 }).notNull(),
+  count: bigint("count", { mode: "number", unsigned: true }).default(0).notNull(),
+  last: bigint("last", { mode: "number", unsigned: true }).notNull(),
+  ...auditColumns,
+}, (table) => [
+  uniqueIndex("visite_rapide_azienda_company_user_path_unique").on(table.companyId, table.userUuid, table.path),
+]);
+export type VisitaRapidaAzienda = typeof visiteRapideAzienda.$inferSelect;
+export type InsertVisitaRapidaAzienda = typeof visiteRapideAzienda.$inferInsert;
 
 // ─── AUDIT LOG ────────────────────────────────────────────────────────────────
 export const auditLogs = mysqlTable("auditLogs", {

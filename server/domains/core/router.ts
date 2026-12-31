@@ -1,7 +1,8 @@
 import { protectedProcedure, router } from "../../_core/trpc";
 import { getActor } from "../_core";
 import { coreService } from "./service";
-import { listContattiInput, createContattoInput, deleteContattoInput, companyAreasOrderScopeInput, updateCompanyAreasOrderInput } from "./validators";
+import { accessService } from "../access/service";
+import { listContattiInput, createContattoInput, deleteContattoInput, companyAreasOrderScopeInput, updateCompanyAreasOrderInput, visiteRapideScopeInput, registraVisitaInput } from "./validators";
 
 /** COMPANY — azienda attiva */
 export const companyRouter = router({
@@ -36,6 +37,18 @@ export const aziendaRouter = router({
   salvaOrdineAree: protectedProcedure.input(updateCompanyAreasOrderInput).mutation(async ({ ctx, input }) => {
     const actor = await getActor(ctx);
     return coreService.saveCompanyAreasOrder(actor, input);
+  }),
+  visiteRapide: protectedProcedure.input(visiteRapideScopeInput).query(async ({ ctx, input }) => {
+    const actor = await getActor(ctx);
+    if (input.companyId !== actor.companyId || input.userId !== actor.userId) return [];
+    const access = await accessService.profile(actor, ctx.user);
+    return coreService.visiteRapide(actor, access);
+  }),
+  registraVisita: protectedProcedure.input(registraVisitaInput).mutation(async ({ ctx, input }) => {
+    const actor = await getActor(ctx);
+    if (input.companyId !== actor.companyId || input.userId !== actor.userId) return { ok: false as const };
+    const access = await accessService.profile(actor, ctx.user);
+    return coreService.registraVisita(actor, input.path, access);
   }),
 });
 

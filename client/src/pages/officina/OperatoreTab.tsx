@@ -1,3 +1,4 @@
+import { NomeMezzo } from "./MezzoIcon";
 import { useOfficinaPermissions } from "./OfficinaLayout";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
@@ -13,7 +14,7 @@ import {
 import { toast } from "sonner";
 import { C, eur } from "./shared";
 import { MezzoPhotoImage } from "./MezzoPhoto";
-import { immagineMezzo, type MezzoVisivo } from "./mezzoImages";
+import { iconaMezzo, immagineMezzo, type MezzoVisivo } from "./mezzoImages";
 import { findArticleByScanCode } from "./scanner";
 
 type BarcodeDetectorLike = {
@@ -282,7 +283,7 @@ export default function OperatoreTab() {
 
   return (
     <div className="space-y-4 pb-24">
-      {mezzo && <div className="sticky top-14 z-20 flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2" style={{ background: C.panelDark, borderColor: C.border }}><span className="block h-10 w-14 shrink-0 overflow-hidden rounded-lg"><MezzoPhotoImage mezzo={mezzo} /></span><span className="min-w-0 flex-1"><strong className="block text-sm [overflow-wrap:anywhere]" style={{ color: C.text }}>{mezzo.nome}</strong><span className="text-[10px]" style={{ color: C.textDim }}>{[mezzo.marca, mezzo.modello].filter(Boolean).join(" · ")}</span></span><button onClick={() => setStep("categoria")} className="min-h-10 px-2 text-xs" style={{ color: C.green }}>Cambia</button></div>}
+      {mezzo && <div className="sticky top-14 z-20 flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2" style={{ background: C.panelDark, borderColor: C.border }}><span className="block h-10 w-14 shrink-0 overflow-hidden rounded-lg"><MezzoPhotoImage mezzo={mezzo} /></span><span className="min-w-0 flex-1"><strong className="block text-sm [overflow-wrap:anywhere]" style={{ color: C.text }}><NomeMezzo mezzo={mezzo} /></strong><span className="text-[10px]" style={{ color: C.textDim }}>{[mezzo.marca, mezzo.modello].filter(Boolean).join(" · ")}</span></span><button onClick={() => setStep("categoria")} className="min-h-10 px-2 text-xs" style={{ color: C.green }}>Cambia</button></div>}
       {!canEdit && <p className="text-xs" style={{ color: C.gold }}>Accesso in sola lettura: il prelievo è riservato agli operatori autorizzati.</p>}
 
       <div className="flex flex-wrap items-center gap-1 text-[11px]" aria-label="Percorso operatore">
@@ -304,7 +305,7 @@ export default function OperatoreTab() {
         {data.categorie.map((group) => {
           // Una categoria libera può usare il tipo di un suo mezzo, mai la foto privata come copertina.
           const category = { nome: group.nome };
-          const sample = immagineMezzo(category) ? undefined : group.mezzi.find((m) => immagineMezzo(m));
+          const sample = immagineMezzo(category) || iconaMezzo(category) ? undefined : group.mezzi.find((m) => immagineMezzo(m));
           return <MezzoTile key={group.nome} mezzo={sample ? { nome: sample.nome, modello: sample.modello } : category}
             title={labelCategoria(group.nome)} detail={`${group.mezzi.length} ${group.mezzi.length === 1 ? "mezzo" : "mezzi"}`}
             onClick={() => { setCategoria(group.nome); setStep("mezzo"); }} />;
@@ -369,7 +370,7 @@ function MezzoTile({ mezzo, title, detail, onClick }: {
     style={{ background: C.panel, borderColor: C.border }}>
     <span className="block aspect-[3/2] w-full"><MezzoPhotoImage mezzo={mezzo} /></span>
     <span className="flex w-full flex-1 flex-col items-center justify-center gap-1 px-2 py-2.5 [overflow-wrap:anywhere]">
-      <span className="text-sm font-semibold leading-tight" style={{ color: C.text }}>{title}</span>
+      <span className="text-sm font-semibold leading-tight" style={{ color: C.text }}><NomeMezzo mezzo={mezzo} label={title} centered /></span>
       <span className="text-[11px] leading-tight" style={{ color: C.textDim }}>{detail}</span>
     </span>
   </button>;

@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Camera, ImagePlus, Loader2, Maximize2, Minus, Plus, RotateCcw, Tractor } from "lucide-react";
-import { immagineMezzo, type MezzoVisivo } from "./mezzoImages";
+import { iconaMezzo, immagineMezzo, type IconaMezzo, type MezzoVisivo } from "./mezzoImages";
+import { MezzoIcon } from "./MezzoIcon";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { C } from "./shared";
@@ -54,11 +55,11 @@ export function MezzoPhotoImage({ mezzo, onOpen }: { mezzo: MezzoVisivo; onOpen?
   const foto = mezzo.foto?.trim();
   const fallback = immagineMezzo(mezzo);
   // Ripartire dalla foto personale anche quando una scheda già montata cambia mezzo.
-  return <MezzoPicture key={JSON.stringify([foto, fallback])} nome={mezzo.nome} foto={foto} fallback={fallback} onOpen={onOpen} />;
+  return <MezzoPicture key={JSON.stringify([foto, fallback])} nome={mezzo.nome} foto={foto} fallback={fallback} icona={iconaMezzo(mezzo)} onOpen={onOpen} />;
 }
 
-function MezzoPicture({ nome, foto, fallback, onOpen }: {
-  nome: string; foto?: string; fallback?: string; onOpen?: () => void;
+function MezzoPicture({ nome, foto, fallback, icona, onOpen }: {
+  nome: string; foto?: string; fallback?: string; icona?: IconaMezzo; onOpen?: () => void;
 }) {
   const [failed, setFailed] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -68,7 +69,9 @@ function MezzoPicture({ nome, foto, fallback, onOpen }: {
     {!real && src && <span aria-hidden="true" className="absolute -inset-3 bg-cover bg-center blur-xl" style={{ backgroundImage: `url(${src})` }} />}
     {src ? <img key={src} src={src} alt={real ? `Foto del mezzo ${nome}` : `Immagine illustrativa di ${nome}`}
       className="absolute inset-0 block h-full w-full object-contain" onError={() => real ? setFailed(true) : setMissing(true)} />
-      : <span className="absolute inset-0 grid place-items-center"><Tractor size={30} style={{ color: C.green }} aria-hidden="true" /></span>}
+      : <span className="absolute inset-0 grid place-items-center [&>svg]:max-h-full">
+          {icona ? <MezzoIcon tipo={icona} size={onOpen ? 76 : 50} /> : <Tractor size={30} style={{ color: C.green }} aria-hidden="true" />}
+        </span>}
     {onOpen && <span className="absolute bottom-2 left-2 rounded-lg bg-black/80 px-2 py-1 text-[10px] text-white">
       {real ? "Foto del mezzo" : failed || !src ? "Foto non disponibile" : "Illustrativa"}
     </span>}

@@ -140,3 +140,17 @@ Verifica: su TiDB effimero il rollback ha ripristinato lo stato iniziale; l’im
 - [x] Preparare il checkpoint dopo le verifiche.
 
 Verifiche: 15 WebP pubblici corrispondenti ai ritagli del riferimento, verificati via HTTP. Illustrazioni per categoria condivise tra scheda e operatore, foto personale prioritaria e ripiego in caso di errore. Le famiglie di attrezzature non presenti nel riferimento usano l’illustrazione della categoria quando riconosciuta o il simbolo neutro. Nessun cambiamento al database. 140 test mirati, 794 superati nella suite isolata e 12 opzionali saltati. Verificati TypeScript, build, sintassi SW, diff e 123 controlli mobile su frontend reale con API simulate a 360 e 390 px.
+
+## Fase 105 — Simboli per rimorchi e attrezzature
+- [x] Regola comune, simboli in Officina e Menù operatore, conservazione delle foto e delle illustrazioni.
+- [x] Contratti, permessi, schema e dati dei mezzi invariati; cache PWA aggiornata.
+- [x] Regressioni mirate, suite isolata, TypeScript, build, SW, diff, verifiche mobile e preparazione del checkpoint.
+
+Verifiche: 23 regressioni per i pittogrammi e 404 controlli browser a 360 e 390 px con dati simulati, inclusi dettaglio, foto, zoom, scelta categoria, mezzo e riepilogo operatore. Il simbolo della categoria generica non eredita l'immagine di un singolo mezzo.
+
+## Fase 106 — Accessi rapidi personali di Azienda
+- [x] UI compatta: Alimentazione fissa e cinque scorciatoie personali autorizzate, accesso diretto e griglia principale invariata.
+- [x] Catalogo, conteggio delle aperture e ordinamento; isolamento utenti e aziende, permessi, sincronizzazione. Migrazione solo additiva collaudata su TiDB isolato, senza riscrivere le preferenze precedenti.
+- [x] Controlli mobile e funzionali, PWA, suite isolata, TypeScript, build, SW, diff e preparazione checkpoint insieme alla Fase 105.
+
+Verifiche: 44 controlli della build con API simulate a 360×780 e 390×844, tasti alti almeno 48 px, ultima riga raggiungibile anche prima di scorrere. Verificati accesso normale e diretto, ricarica, frequenza, cambio utente e azienda, moduli limitati e ripiego in caso di errore. Suite generale su schema isolato: 834 superati; dei 35 esclusi, 23 integrazioni F106 eseguite e superate separatamente su TiDB vuoto (incluse 24 aperture concorrenti), 12 integrazioni facoltative Alimentazione non attivate. TypeScript, build, sintassi SW e diff validi. Sul DB condiviso, storico legacy non allineato al journal: applicato esclusivamente il CREATE TABLE IF NOT EXISTS di 0008, verificati colonne e vincolo univoco, zero righe di prova.

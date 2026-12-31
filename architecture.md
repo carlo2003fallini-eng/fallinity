@@ -23,3 +23,9 @@ Nessun seed a ogni avvio, nessuna rotta pubblica di caricamento. La demo è un i
 ## Immagini di Officina
 
 Un risolutore lato client associa nome, categoria e modello alle immagini pubbliche ritagliate dal riferimento. Le schede e il selettore usano lo stesso componente, con ripiego in caso di errore. La presentazione non scrive nel campo foto. Il catalogo operatore espone già le foto ed è aggiornato dopo le modifiche ai mezzi. Solo i percorsi pubblici espliciti delle illustrazioni sono ammessi nella cache PWA, mai gli upload degli utenti.
+
+Il tipo visivo del mezzo determina anche l’icona di famiglia. Due pittogrammi vettoriali locali nello stile delle icone dell’app affiancano il nome e fungono da ripiego in mancanza di immagini. La regola è calcolata in lettura sul client e non modifica le categorie aziendali, le foto o il catalogo server.
+
+## Accessi rapidi Azienda
+
+Il catalogo condiviso comprende solo sottosezioni operative con rotta stabile, mai URL liberi, parametri o identificativi dei singoli record. A ogni ingresso si incrementa un contatore aggregato per azienda, utente e sottosezione. Si ordina per frequenza, poi ultima apertura e ordine iniziale stabile. Tabella additiva isolata dall’ordine manuale delle quattro aree; API protette che ricavano l’attore dalla sessione e filtrano i moduli. Nessun registro dettagliato di navigazione. Client non bloccante, chiavi di cache distinte per utente e azienda; le API non entrano nella cache PWA.

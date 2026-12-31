@@ -38,7 +38,7 @@ const tipi: [RegExp, Tipo][] = [
   [/\b(spandi ?concim|spandi ?letam|spandi ?fertil|distribut\w* (?:di )?concim)/, "spandiconcime"],
   [/\b(piantatric|trapiantatric|piantapatat|semina\w* (?:di |da |a )?precision|semina\w* pneumatic|semina\w* monogerme)/, "piantatrice"],
   [/\b(seminatric|seminator|semina\b)/, "seminatrice"],
-  [/\b(rimorch|carrell|pianal|casson|dumper|carro (?:trasport|ribalt|autocaric|miscelator|unifeed))/, "rimorchio"],
+  [/\b((?:semi ?)?rimorchi(?:o|ett[oi])?\b|trailer\b|carrell[oi]\b(?! elevator)|pianal|casson|dumper|carro (?:trasport|ribalt|autocaric|miscelator|unifeed))/, "rimorchio"],
   [/\b(roto ?press|press[ae]|imballatric|imballator|rotoball|fasciatric|tecnologia (?:per )?(?:le )?balle|impagliatric)/, "pressa"],
   [/\b(falcia|falce|barra falci|volta ?fien|andanator|ranghinator|spandifien|trinciatric|trinciastocch|trincia\b)/, "falciatrice"],
   [/\b(aratr|aratur|erpic|ripuntator|coltivator|dissodator|fresatric|vibrocoltivator|ripper)/, "aratro"],
@@ -61,16 +61,37 @@ function taglia(testo: string): Tipo {
   return cv >= 150 ? "grande" : cv <= 110 ? "piccolo" : "medio";
 }
 
-export function immagineMezzo({ nome, categoria, modello }: MezzoVisivo): string | undefined {
+function tipoMezzo({ nome, categoria, modello }: MezzoVisivo): Tipo | undefined {
   const name = normalizza(nome), group = normalizza(categoria), model = normalizza(modello);
   const testo = `${name} ${group} ${model}`;
-  const trattore = /\b(?:trattor[ei]|trattric[ei]|tractor|minitrattor[ei])\b/;
-  if (trattore.test(name) && !/\b(?:per|da) (?:il )?trattore\b/.test(name)) return MEZZO_IMAGES[taglia(testo)];
+  const trattore = (value: string) => /\b(?:trattor[ei]|trattric[ei]|tractor|minitrattor[ei])\b/.test(value)
+    && !/\b(?:per|da) (?:il )?trattore\b/.test(value);
+  if (trattore(name)) return taglia(testo);
   for (const value of [name, group, model]) {
     const tipo = tipi.find(([pattern]) => pattern.test(value));
-    if (tipo) return MEZZO_IMAGES[tipo[1]];
-    if (trattore.test(value)) return MEZZO_IMAGES[taglia(testo)];
+    if (tipo) return tipo[1];
+    if (trattore(value)) return taglia(testo);
   }
-  const famiglia = famiglie.find(([pattern]) => pattern.test(testo));
-  return famiglia && MEZZO_IMAGES[famiglia[1]];
+  return famiglie.find(([pattern]) => pattern.test(testo))?.[1];
+}
+
+export function immagineMezzo(mezzo: MezzoVisivo): string | undefined {
+  const tipo = tipoMezzo(mezzo);
+  return tipo && MEZZO_IMAGES[tipo];
+}
+
+export type IconaMezzo = "rimorchio" | "attrezzatura";
+
+export function iconaMezzo(mezzo: MezzoVisivo): IconaMezzo | undefined {
+  const tipo = tipoMezzo(mezzo);
+  if (tipo === "grande" || tipo === "medio" || tipo === "piccolo" ||
+      tipo === "mietitrebbia" || tipo === "trincia" || tipo === "telescopico") return;
+  const testo = normalizza(`${mezzo.nome} ${mezzo.categoria ?? ""} ${mezzo.modello ?? ""}`);
+  if (/\b(?:semovent[ei]|carrell[oi] elevator\w*|autobott[ei])\b/.test(testo)) return;
+  // Un carro miscelatore usa la foto di un carro, ma è un attrezzo di stalla.
+  if (/\b(?:miscelator\w*|unifeed|desilator\w*)\b/.test(testo)) return "attrezzatura";
+  if (tipo === "rimorchio") return "rimorchio";
+  if (tipo || /\b(?:attrezz[oi]|attrezzatur[ae]|implement[oi]|trainat[oaie]|portat[oaie]|rull[oi]|zappatric[ei]|sarchiatric[ei]|trinciatutt[oi]|estirpator[ei])\b/.test(testo)) {
+    return "attrezzatura";
+  }
 }
