@@ -1,7 +1,7 @@
 // Fallinity FEOS — Service Worker minimale
 // Fallinity PWA: viene memorizzata soltanto la shell dell'app.
 // API, autenticazione e file utente restano sempre network-only.
-const buildVersion = new URL(self.location.href).searchParams.get("v") || "fase-102-super-admin-header";
+const buildVersion = new URL(self.location.href).searchParams.get("v") || "fase-104-immagini-mezzi";
 const safeVersion = buildVersion.replace(/[^a-zA-Z0-9_-]/g, "-");
 const SHELL_CACHE = `fallinity-shell-${safeVersion}`;
 const RUNTIME_CACHE = `fallinity-runtime-${safeVersion}`;
@@ -30,7 +30,24 @@ const APP_SHELL = [
   "/manus-storage/feeding-ref100-alimenti_f3e2b3c5.jpg",
   "/manus-storage/feeding-ref100-analisi_0785d3bc.jpg",
 ];
+// Illustrazioni pubbliche di Officina: cache al primo utilizzo, mai foto degli utenti.
 const PUBLIC_BRAND_ASSETS = new Set([
+  "/manus-storage/public/off104-aratro_9dda8e9e.webp",
+  "/manus-storage/public/off104-botte_f33c87f3.webp",
+  "/manus-storage/public/off104-caricatore_027cb053.webp",
+  "/manus-storage/public/off104-falciatrice_f4cde478.webp",
+  "/manus-storage/public/off104-mietitrebbia_54bad464.webp",
+  "/manus-storage/public/off104-piantatrice_e081d86e.webp",
+  "/manus-storage/public/off104-pressa_dd9d711f.webp",
+  "/manus-storage/public/off104-rimorchio_4045dc8b.webp",
+  "/manus-storage/public/off104-seminatrice_43c32389.webp",
+  "/manus-storage/public/off104-spandiconcime_f9bb9831.webp",
+  "/manus-storage/public/off104-telescopico_95c001f7.webp",
+  "/manus-storage/public/off104-trattore-grande_4c49740f.webp",
+  "/manus-storage/public/off104-trattore-medio_0f36ee33.webp",
+  "/manus-storage/public/off104-trattore-piccolo_4185f321.webp",
+  "/manus-storage/public/off104-trincia_891f0dce.webp",
+
   "/manus-storage/fallinity-logo_8c31d682.png",
   "/manus-storage/fallinity-app-icon-192_3ee5c98d.png",
   "/manus-storage/fallinity-app-icon-512_27951f8d.png",

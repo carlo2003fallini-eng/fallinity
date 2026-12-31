@@ -7,11 +7,13 @@ import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import {
   ArrowLeft, ArrowRight, Camera, Check, ChevronRight, CircleDot, Cpu, Droplets,
-  Gauge, Minus, Package, Plus, RotateCcw, ShoppingCart, Tractor, Trash2,
+  Gauge, Minus, Package, Plus, RotateCcw, ShoppingCart, Trash2,
   ScanLine, Wrench, Zap,
 } from "lucide-react";
 import { toast } from "sonner";
 import { C, eur } from "./shared";
+import { MezzoPhotoImage } from "./MezzoPhoto";
+import { immagineMezzo, type MezzoVisivo } from "./mezzoImages";
 import { findArticleByScanCode } from "./scanner";
 
 type BarcodeDetectorLike = {
@@ -41,10 +43,10 @@ const REPARTO_ICONS: Record<string, any> = {
 
 function labelCategoria(value: string) {
   const lower = value.toLowerCase();
-  if (lower.includes("tratt")) return "Trattori";
-  if (lower.includes("attrezz")) return "Attrezzi";
-  if (lower.includes("rimorch")) return "Rimorchi";
-  if (lower.includes("semov")) return "Macchine semoventi";
+  if (/^trattor[ei]$/.test(lower)) return "Trattori";
+  if (/^attrezz[oi]$/.test(lower)) return "Attrezzi";
+  if (/^rimorchi[o]?$/.test(lower)) return "Rimorchi";
+  if (/^semovent[ei]$/.test(lower)) return "Macchine semoventi";
   return value;
 }
 
@@ -90,7 +92,12 @@ export default function OperatoreTab() {
     onError: (error) => toast.error(error.message || "Impossibile confermare il prelievo"),
   });
 
-  const mezzo = useMemo(() => (data?.categorie ?? []).flatMap((group) => group.mezzi).find((item) => item.id === mezzoId), [data, mezzoId]);
+  const mezzo = useMemo(() => {
+    for (const group of data?.categorie ?? []) {
+      const item = group.mezzi.find((m) => m.id === mezzoId);
+      if (item) return { ...item, categoria: group.nome };
+    }
+  }, [data, mezzoId]);
   const gruppoCategoria = data?.categorie.find((group) => group.nome === categoria);
   const repartoData = data?.reparti.find((item) => item.nome === reparto);
   const famigliaData = repartoData?.famiglie.find((item) => item.nome === famiglia);
@@ -275,7 +282,7 @@ export default function OperatoreTab() {
 
   return (
     <div className="space-y-4 pb-24">
-      {mezzo && <div className="sticky top-14 z-20 flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2" style={{ background: C.panelDark, borderColor: C.border }}><Tractor size={18} style={{ color: C.green }} /><span className="min-w-0 flex-1"><strong className="block text-sm" style={{ color: C.text }}>{mezzo.nome}</strong><span className="text-[10px]" style={{ color: C.textDim }}>{[mezzo.marca, mezzo.modello].filter(Boolean).join(" · ")}</span></span><button onClick={() => setStep("categoria")} className="min-h-10 px-2 text-xs" style={{ color: C.green }}>Cambia</button></div>}
+      {mezzo && <div className="sticky top-14 z-20 flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2" style={{ background: C.panelDark, borderColor: C.border }}><span className="block h-10 w-14 shrink-0 overflow-hidden rounded-lg"><MezzoPhotoImage mezzo={mezzo} /></span><span className="min-w-0 flex-1"><strong className="block text-sm [overflow-wrap:anywhere]" style={{ color: C.text }}>{mezzo.nome}</strong><span className="text-[10px]" style={{ color: C.textDim }}>{[mezzo.marca, mezzo.modello].filter(Boolean).join(" · ")}</span></span><button onClick={() => setStep("categoria")} className="min-h-10 px-2 text-xs" style={{ color: C.green }}>Cambia</button></div>}
       {!canEdit && <p className="text-xs" style={{ color: C.gold }}>Accesso in sola lettura: il prelievo è riservato agli operatori autorizzati.</p>}
 
       <div className="flex flex-wrap items-center gap-1 text-[11px]" aria-label="Percorso operatore">
@@ -293,9 +300,25 @@ export default function OperatoreTab() {
       )}
 
       {!success && step === "categoria" && <PanelTitle title="1 · Categoria mezzo" hint="Scegli il tipo di mezzo su cui stai lavorando" />}
-      {!success && step === "categoria" && <div className="grid grid-cols-2 gap-3">{data.categorie.map((group) => <Tile key={group.nome} icon={Tractor} title={labelCategoria(group.nome)} detail={`${group.mezzi.length} ${group.mezzi.length === 1 ? "mezzo" : "mezzi"}`} color={C.green} onClick={() => { setCategoria(group.nome); setStep("mezzo"); }} />)}</div>}
+      {!success && step === "categoria" && <div className="grid grid-cols-2 gap-3">
+        {data.categorie.map((group) => {
+          // Una categoria libera può usare il tipo di un suo mezzo, mai la foto privata come copertina.
+          const category = { nome: group.nome };
+          const sample = immagineMezzo(category) ? undefined : group.mezzi.find((m) => immagineMezzo(m));
+          return <MezzoTile key={group.nome} mezzo={sample ? { nome: sample.nome, modello: sample.modello } : category}
+            title={labelCategoria(group.nome)} detail={`${group.mezzi.length} ${group.mezzi.length === 1 ? "mezzo" : "mezzi"}`}
+            onClick={() => { setCategoria(group.nome); setStep("mezzo"); }} />;
+        })}
+      </div>}
 
-      {!success && step === "mezzo" && <><PanelTitle title="2 · Mezzo aziendale" hint="Il nome è quello registrato nell’anagrafica mezzi" onBack={back} /> <div className="grid grid-cols-2 gap-3">{gruppoCategoria?.mezzi.map((item) => <Tile key={item.id} icon={Tractor} title={item.nome} detail={[item.marca, item.modello].filter(Boolean).join(" · ") || item.stato} color={C.green} onClick={() => chooseMezzo(item.id)} />)}</div></>}
+      {!success && step === "mezzo" && <>
+        <PanelTitle title="2 · Mezzo aziendale" hint="Il nome è quello registrato nell’anagrafica mezzi" onBack={back} />
+        <div className="grid grid-cols-2 gap-3">
+          {gruppoCategoria?.mezzi.map((item) => <MezzoTile key={item.id} mezzo={{ ...item, categoria: gruppoCategoria.nome }}
+            title={item.nome} detail={[item.marca, item.modello].filter(Boolean).join(" · ") || item.stato}
+            onClick={() => chooseMezzo(item.id)} />)}
+        </div>
+      </>}
 
       {!success && step === "reparto" && <><PanelTitle title="3 · Reparto" hint="Sono visibili solo i reparti con ricambi disponibili" onBack={back} /> <div className="grid grid-cols-2 gap-3">{data.reparti.map((item) => { const Icon = REPARTO_ICONS[item.nome] ?? Package; return <Tile key={item.nome} icon={Icon} title={item.nome} detail={`${item.famiglie.length} famiglie`} color={C.blue} onClick={() => { setReparto(item.nome); setFamiglia(null); setSottocategoria(null); setStep("famiglia"); }} />; })}</div></>}
 
@@ -336,4 +359,18 @@ function PanelTitle({ title, hint, onBack }: { title: string; hint: string; onBa
 
 function Tile({ icon: Icon, title, detail, color, onClick }: { icon: any; title: string; detail: string; color: string; onClick: () => void }) {
   return <button onClick={onClick} className="flex min-h-[94px] flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 text-center transition-transform active:scale-[0.98]" style={{ background: C.panel, borderColor: C.border, minHeight: 94 }}><Icon size={25} style={{ color }} /><span className="text-sm font-semibold leading-tight" style={{ color: C.text }}>{title}</span><span className="text-[10px] leading-tight" style={{ color: C.textDim }}>{detail}</span></button>;
+}
+
+function MezzoTile({ mezzo, title, detail, onClick }: {
+  mezzo: MezzoVisivo; title: string; detail: string; onClick: () => void;
+}) {
+  return <button type="button" onClick={onClick}
+    className="flex min-w-0 flex-col overflow-hidden rounded-xl border text-center transition-transform active:scale-[0.98]"
+    style={{ background: C.panel, borderColor: C.border }}>
+    <span className="block aspect-[3/2] w-full"><MezzoPhotoImage mezzo={mezzo} /></span>
+    <span className="flex w-full flex-1 flex-col items-center justify-center gap-1 px-2 py-2.5 [overflow-wrap:anywhere]">
+      <span className="text-sm font-semibold leading-tight" style={{ color: C.text }}>{title}</span>
+      <span className="text-[11px] leading-tight" style={{ color: C.textDim }}>{detail}</span>
+    </span>
+  </button>;
 }

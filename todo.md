@@ -131,3 +131,12 @@ Adeguamento infrastrutturale della migrazione: server pnpm dev gestito sulla por
 - [x] Applicare solo alle aziende confermate, verificare elenco Super Admin e dati demo attraverso i servizi esistenti.
 
 Verifica: su TiDB effimero il rollback ha ripristinato lo stato iniziale; l’importazione completa ha superato i controlli e la ripetizione non ha scritto dati. Sul database condiviso, unica transazione confermata e riletta: 106 eliminazioni logiche con audit, tre aziende presenti in entrambi gli elenchi. Profili, appartenenze e selezione aziendale preservati. Verificati con i servizi dell’app la mandria, il latte, le razioni di dicembre, la cassa e i 48 mesi di Finanza. Riscontrati anche macchine, terreni, interventi, magazzino e registrazioni riproduttive. Test isolati: 28 fiscali superati, suite generale 765 superati e 12 opzionali saltati. TypeScript, build, sintassi SW e diff validi. Nessun caricamento automatico all’avvio.
+
+## Fase 104 — Immagini predefinite dei mezzi
+- [x] Ricavare e controllare i 15 soggetti originali senza etichette, salvare gli asset pubblici ottimizzati.
+- [x] UI: integrare categoria, mezzo e selezione operatore, elenco e dettaglio Officina. Verificare la precedenza delle foto personali e il ripiego in caso di errore.
+- [x] Confermare contratti server e permessi invariati, nessuna migrazione né aggiornamento dei dati o delle foto salvate.
+- [x] Aggiornare cache PWA e verificare esclusione upload, test mirati, suite isolata, TypeScript, build, SW, diff e controlli mobile.
+- [x] Preparare il checkpoint dopo le verifiche.
+
+Verifiche: 15 WebP pubblici corrispondenti ai ritagli del riferimento, verificati via HTTP. Illustrazioni per categoria condivise tra scheda e operatore, foto personale prioritaria e ripiego in caso di errore. Le famiglie di attrezzature non presenti nel riferimento usano l’illustrazione della categoria quando riconosciuta o il simbolo neutro. Nessun cambiamento al database. 140 test mirati, 794 superati nella suite isolata e 12 opzionali saltati. Verificati TypeScript, build, sintassi SW, diff e 123 controlli mobile su frontend reale con API simulate a 360 e 390 px.

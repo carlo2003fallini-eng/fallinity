@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
-import { Camera, ImagePlus, Loader2, Maximize2, Minus, Plus, RotateCcw } from "lucide-react";
+import { Camera, ImagePlus, Loader2, Maximize2, Minus, Plus, RotateCcw, Tractor } from "lucide-react";
+import { immagineMezzo, type MezzoVisivo } from "./mezzoImages";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { C } from "./shared";
@@ -49,12 +50,34 @@ export function MezzoPhotoViewer({ foto, nome, open, onOpenChange }: { foto: str
   return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent className="w-[calc(100vw-2rem)] max-w-4xl p-4" style={{ background: C.panelDark, borderColor: C.border }}><DialogHeader><DialogTitle className="pr-8 text-left" style={{ color: C.text }}>Foto · {nome}</DialogTitle></DialogHeader><div className="max-h-[65dvh] overflow-auto rounded-xl" style={{ background: C.bgDeep }}><img src={foto} alt={`Foto del mezzo ${nome} ingrandita`} className="block max-w-none" style={{ width: `${zoom * 100}%`, minHeight: 120, objectFit: "contain" }} /></div><div className="flex flex-wrap justify-center gap-2"><Button variant="outline" className="min-h-11" aria-label="Riduci foto" disabled={zoom <= 1} onClick={() => setZoom(Math.max(1, zoom - 0.5))}><Minus size={18} /></Button><Button variant="outline" className="min-h-11 gap-2" onClick={() => setZoom(1)}><RotateCcw size={16} /> Ripristina</Button><Button variant="outline" className="min-h-11" aria-label="Ingrandisci foto" disabled={zoom >= 3} onClick={() => setZoom(Math.min(3, zoom + 0.5))}><Plus size={18} /></Button></div></DialogContent></Dialog>;
 }
 
-export function MezzoPhotoImage({ foto, nome, fallback, onOpen }: { foto?: string | null; nome: string; fallback: string; onOpen?: () => void }) {
+export function MezzoPhotoImage({ mezzo, onOpen }: { mezzo: MezzoVisivo; onOpen?: () => void }) {
+  const foto = mezzo.foto?.trim();
+  const fallback = immagineMezzo(mezzo);
+  // Ripartire dalla foto personale anche quando una scheda già montata cambia mezzo.
+  return <MezzoPicture key={JSON.stringify([foto, fallback])} nome={mezzo.nome} foto={foto} fallback={fallback} onOpen={onOpen} />;
+}
+
+function MezzoPicture({ nome, foto, fallback, onOpen }: {
+  nome: string; foto?: string; fallback?: string; onOpen?: () => void;
+}) {
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [foto]);
-  const real = !!foto && !failed;
-  const image = <><img src={real ? foto! : fallback} alt={real ? `Foto del mezzo ${nome}` : "Immagine illustrativa di un mezzo agricolo"} className="h-full w-full object-contain" onError={() => { if (real) setFailed(true); }} /><span className="absolute bottom-2 left-2 rounded-lg bg-black/80 px-2 py-1 text-[10px] text-white">{real ? "Foto del mezzo" : failed ? "Foto non disponibile" : "Illustrativa"}</span>{real && onOpen && <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-lg bg-black/80 px-2 py-1 text-xs text-white"><Maximize2 size={14} /> Ingrandisci</span>}</>;
-  return onOpen ? <button type="button" disabled={!real} aria-label={real ? `Apri foto di ${nome}` : `Immagine illustrativa di ${nome}`} onClick={onOpen} className="relative block h-full w-full overflow-hidden" style={{ background: C.bgDeep }}>{image}</button> : <div className="relative h-full w-full overflow-hidden" style={{ background: C.bgDeep }}>{image}</div>;
+  const [missing, setMissing] = useState(false);
+  const real = Boolean(foto && !failed);
+  const src = real ? foto : missing ? undefined : fallback;
+  const image = <>
+    {!real && src && <span aria-hidden="true" className="absolute -inset-3 bg-cover bg-center blur-xl" style={{ backgroundImage: `url(${src})` }} />}
+    {src ? <img key={src} src={src} alt={real ? `Foto del mezzo ${nome}` : `Immagine illustrativa di ${nome}`}
+      className="absolute inset-0 block h-full w-full object-contain" onError={() => real ? setFailed(true) : setMissing(true)} />
+      : <span className="absolute inset-0 grid place-items-center"><Tractor size={30} style={{ color: C.green }} aria-hidden="true" /></span>}
+    {onOpen && <span className="absolute bottom-2 left-2 rounded-lg bg-black/80 px-2 py-1 text-[10px] text-white">
+      {real ? "Foto del mezzo" : failed || !src ? "Foto non disponibile" : "Illustrativa"}
+    </span>}
+    {real && onOpen && <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-lg bg-black/80 px-2 py-1 text-xs text-white"><Maximize2 size={14} /> Ingrandisci</span>}
+  </>;
+  const frame = { className: "relative block h-full w-full overflow-hidden", style: { background: C.bgDeep } };
+  return real && onOpen
+    ? <button type="button" aria-label={`Apri foto di ${nome}`} onClick={onOpen} {...frame}>{image}</button>
+    : <span {...frame}>{image}</span>;
 }
 
 export function MezzoPhotoManager({ id, foto, onSaved }: { id: string; foto: string; onSaved: () => void }) {

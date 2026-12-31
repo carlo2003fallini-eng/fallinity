@@ -15,3 +15,7 @@ Permessi e isolamento `companyId` rimangono applicati lato server. Il comando S.
 ## Aziende di prova e azienda dimostrativa
 
 La pulizia autorizzata riguarda esclusivamente l’elenco verificato delle 106 aziende di prova generate dal wizard. Eliminazione logica con storico preservato; restano Azienda Agricola Fallinity, Azienda Test 1 e Azienda Test 2. Solo Azienda Test 1 ospita una simulazione di azienda da latte per presentazioni. I 50 capi in mungitura producono in media 30 L al giorno ciascuno, con asciutte e rimonta interna distinte. Alimentazione secca, sincronizzazione dei calori, due trattori, fienagione, minima lavorazione, semina erbai e contabilità gestionale fittizia 2023–2026. Non generare fatture elettroniche o modificare i profili fiscali. Il test automatico del wizard non deve ricreare aziende nell’ambiente condiviso.
+
+## Immagini dei mezzi in Officina
+
+Le quindici illustrazioni fornite sono le immagini predefinite delle tipologie corrispondenti. Elenco mezzi, dettaglio e Menù operatore devono essere coerenti. La foto personale del singolo mezzo prevale sempre quando disponibile. La rimozione di una foto ripristina l’illustrazione senza creare un nuovo allegato. Nomi, categorie e funzioni del catalogo restano quelli aziendali.

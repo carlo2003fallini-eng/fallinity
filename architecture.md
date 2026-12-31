@@ -19,3 +19,7 @@ Il database gestito è condiviso: le verifiche di questa modifica non scrivono d
 ## Isolamento dei dati dimostrativi
 
 Nessun seed a ogni avvio, nessuna rotta pubblica di caricamento. La demo è un inserimento una tantum nelle tabelle operative di Azienda Test 1, tracciato in audit. Le prove di scrittura usano `manus-webdev-test run -- pnpm test` con database TiDB effimero. Il test del wizard che crea aziende viene eseguito solo in tale ambiente locale isolato, mai sul database condiviso.
+
+## Immagini di Officina
+
+Un risolutore lato client associa nome, categoria e modello alle immagini pubbliche ritagliate dal riferimento. Le schede e il selettore usano lo stesso componente, con ripiego in caso di errore. La presentazione non scrive nel campo foto. Il catalogo operatore espone già le foto ed è aggiornato dopo le modifiche ai mezzi. Solo i percorsi pubblici espliciti delle illustrazioni sono ammessi nella cache PWA, mai gli upload degli utenti.
