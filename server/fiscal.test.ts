@@ -265,8 +265,16 @@ describe("Alert IVA", () => {
 });
 
 // ── WIZARD CREAZIONE AZIENDA ──
+// Questo test crea un tenant visibile nel selettore: eseguirlo solo su TiDB
+// effimero con `manus-webdev-test run -- pnpm test`, mai sul DB condiviso.
+function wizardDatabaseIsIsolated() {
+  if (process.env.MANUS_WEBDEV_TEST_ACTIVE !== "1" || !process.env.DATABASE_URL) return false;
+  const { hostname } = new URL(process.env.DATABASE_URL);
+  return ["127.0.0.1", "localhost", "[::1]"].includes(hostname);
+}
+
 describe("Wizard Creazione Azienda", () => {
-  it("crea azienda completa con wizard", async () => {
+  it.runIf(wizardDatabaseIsIsolated())("crea azienda completa con wizard", async () => {
     const wizardActor = { ...actor, companyId: `wizard-test-${RUN_ID}` };
     const result = await fiscalService.createCompanyWithWizard(wizardActor, {
       name: `Azienda Test ${RUN_ID}`,

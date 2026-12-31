@@ -15,3 +15,7 @@ Il comando S.A. appartiene allo slot azioni dell’header, accanto alle notifich
 ## Dati e PWA
 
 Il database gestito è condiviso: le verifiche di questa modifica non scrivono dati operativi. I test renderizzano il layout con le dipendenze esterne simulate e verificano ruoli e stati di caricamento. La PWA mantiene una whitelist di soli asset pubblici e una shell versionata; i contenuti aziendali restano network-only.
+
+## Isolamento dei dati dimostrativi
+
+Nessun seed a ogni avvio, nessuna rotta pubblica di caricamento. La demo è un inserimento una tantum nelle tabelle operative di Azienda Test 1, tracciato in audit. Le prove di scrittura usano `manus-webdev-test run -- pnpm test` con database TiDB effimero. Il test del wizard che crea aziende viene eseguito solo in tale ambiente locale isolato, mai sul database condiviso.

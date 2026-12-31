@@ -10,4 +10,8 @@ La precedente barra sotto l’intestazione, con “Modalità Super Admin”, nom
 
 ## Vincoli da preservare
 
-Permessi e isolamento `companyId` rimangono applicati lato server. Nessuna modifica a schema, dati aziendali, audit o flussi operativi è prevista per questa richiesta. Magazzino rimane la fonte unica dei prodotti; costi gestionali Officina/Alimentazione non duplicano scarichi o spese Finanza. API, autenticazione, foto, XML e referti privati non entrano nella cache PWA. L’aggiornamento dell’interfaccia richiede solo una nuova versione della shell pubblica.
+Permessi e isolamento `companyId` rimangono applicati lato server. Il comando S.A. non modifica schema, dati aziendali, audit o flussi operativi. Magazzino rimane la fonte unica dei prodotti; costi gestionali Officina/Alimentazione non duplicano scarichi o spese Finanza. API, autenticazione, foto, XML e referti privati non entrano nella cache PWA. L’aggiornamento dell’interfaccia richiede solo una nuova versione della shell pubblica.
+
+## Aziende di prova e azienda dimostrativa
+
+La pulizia autorizzata riguarda esclusivamente l’elenco verificato delle 106 aziende di prova generate dal wizard. Eliminazione logica con storico preservato; restano Azienda Agricola Fallinity, Azienda Test 1 e Azienda Test 2. Solo Azienda Test 1 ospita una simulazione di azienda da latte per presentazioni. I 50 capi in mungitura producono in media 30 L al giorno ciascuno, con asciutte e rimonta interna distinte. Alimentazione secca, sincronizzazione dei calori, due trattori, fienagione, minima lavorazione, semina erbai e contabilità gestionale fittizia 2023–2026. Non generare fatture elettroniche o modificare i profili fiscali. Il test automatico del wizard non deve ricreare aziende nell’ambiente condiviso.
