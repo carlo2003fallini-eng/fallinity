@@ -1,7 +1,7 @@
 // Fallinity FEOS — Service Worker minimale
 // Fallinity PWA: viene memorizzata soltanto la shell dell'app.
 // API, autenticazione e file utente restano sempre network-only.
-const buildVersion = new URL(self.location.href).searchParams.get("v") || "fase-106-rapidi-azienda";
+const buildVersion = new URL(self.location.href).searchParams.get("v") || "fase-107-immagini-operatore";
 const safeVersion = buildVersion.replace(/[^a-zA-Z0-9_-]/g, "-");
 const SHELL_CACHE = `fallinity-shell-${safeVersion}`;
 const RUNTIME_CACHE = `fallinity-runtime-${safeVersion}`;
@@ -21,7 +21,7 @@ const APP_SHELL = [
   "/manus-storage/gruppi_81c45d0c.jpg",
   "/manus-storage/sanita_9ab86209.jpg",
   "/manus-storage/alimentazione_71b16042.jpg",
-  "/manus-storage/officina-operatore-card_4486e69e.jpg",
+  "/manus-storage/public/async-images/Dvp9yuczS7RR9obJKbwICB/image-1.webp",
   "/manus-storage/officina-mezzi-card_2aaf0eca.jpg",
   "/manus-storage/officina-interventi-card_0cd91977.jpg",
   "/manus-storage/officina-ricambi-card_7d786495.jpg",
@@ -32,6 +32,19 @@ const APP_SHELL = [
 ];
 // Illustrazioni pubbliche di Officina: cache al primo utilizzo, mai foto degli utenti.
 const PUBLIC_BRAND_ASSETS = new Set([
+  "/manus-storage/public/async-images/Dvp9yuczS7RR9obJKbwICB/image-2.webp",
+  "/manus-storage/public/async-images/Dvp9yuczS7RR9obJKbwICB/image-3.webp",
+  "/manus-storage/public/async-images/Dvp9yuczS7RR9obJKbwICB/image-4.webp",
+  "/manus-storage/public/async-images/Dvp9yuczS7RR9obJKbwICB/image-5.webp",
+  "/manus-storage/public/async-images/JMkkMCy0jkfA8yssIWfQ78/image-1.webp",
+  "/manus-storage/public/async-images/JMkkMCy0jkfA8yssIWfQ78/image-2.webp",
+  "/manus-storage/public/async-images/JMkkMCy0jkfA8yssIWfQ78/image-3.webp",
+  "/manus-storage/public/async-images/JMkkMCy0jkfA8yssIWfQ78/image-4.webp",
+  "/manus-storage/public/async-images/JMkkMCy0jkfA8yssIWfQ78/image-5.webp",
+  "/manus-storage/public/async-images/TH618bdCdKpjwfiAkdAxdJ/image-1.webp",
+  "/manus-storage/public/async-images/TH618bdCdKpjwfiAkdAxdJ/image-2.webp",
+  "/manus-storage/public/async-images/TH618bdCdKpjwfiAkdAxdJ/image-3.webp",
+  "/manus-storage/public/async-images/TH618bdCdKpjwfiAkdAxdJ/image-4.webp",
   "/manus-storage/public/off104-aratro_9dda8e9e.webp",
   "/manus-storage/public/off104-botte_f33c87f3.webp",
   "/manus-storage/public/off104-caricatore_027cb053.webp",
@@ -61,7 +74,7 @@ const PUBLIC_BRAND_ASSETS = new Set([
   "/manus-storage/gruppi_81c45d0c.jpg",
   "/manus-storage/sanita_9ab86209.jpg",
   "/manus-storage/alimentazione_71b16042.jpg",
-  "/manus-storage/officina-operatore-card_4486e69e.jpg",
+  "/manus-storage/public/async-images/Dvp9yuczS7RR9obJKbwICB/image-1.webp",
   "/manus-storage/officina-mezzi-card_2aaf0eca.jpg",
   "/manus-storage/officina-interventi-card_0cd91977.jpg",
   "/manus-storage/officina-ricambi-card_7d786495.jpg",

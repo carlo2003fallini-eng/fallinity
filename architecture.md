@@ -29,3 +29,7 @@ Il tipo visivo del mezzo determina anche l’icona di famiglia. Due pittogrammi 
 ## Accessi rapidi Azienda
 
 Il catalogo condiviso comprende solo sottosezioni operative con rotta stabile, mai URL liberi, parametri o identificativi dei singoli record. A ogni ingresso si incrementa un contatore aggregato per azienda, utente e sottosezione. Si ordina per frequenza, poi ultima apertura e ordine iniziale stabile. Tabella additiva isolata dall’ordine manuale delle quattro aree; API protette che ricavano l’attore dalla sessione e filtrano i moduli. Nessun registro dettagliato di navigazione. Client non bloccante, chiavi di cache distinte per utente e azienda; le API non entrano nella cache PWA.
+
+### Immagini specifiche del Menù operatore
+
+I nomi tecnici hanno priorità sulle categorie generiche: per esempio erpice a dischi e coltivatore non usano più l’aratro, e il rullo non eredita la seminatrice. Le miniature nuove riprendono lo stile da catalogo delle quindici originali. La copertina della funzione operatore è invece fotografica come le altre di Officina, con il prelievo ben visibile nella parte inferiore. Le immagini sono pubbliche e la lista di cache resta esplicita; nessuna modifica a dati dei mezzi, allegati o permessi.

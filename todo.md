@@ -154,3 +154,10 @@ Verifiche: 23 regressioni per i pittogrammi e 404 controlli browser a 360 e 390 
 - [x] Controlli mobile e funzionali, PWA, suite isolata, TypeScript, build, SW, diff e preparazione checkpoint insieme alla Fase 105.
 
 Verifiche: 44 controlli della build con API simulate a 360×780 e 390×844, tasti alti almeno 48 px, ultima riga raggiungibile anche prima di scorrere. Verificati accesso normale e diretto, ricarica, frequenza, cambio utente e azienda, moduli limitati e ripiego in caso di errore. Suite generale su schema isolato: 834 superati; dei 35 esclusi, 23 integrazioni F106 eseguite e superate separatamente su TiDB vuoto (incluse 24 aperture concorrenti), 12 integrazioni facoltative Alimentazione non attivate. TypeScript, build, sintassi SW e diff validi. Sul DB condiviso, storico legacy non allineato al journal: applicato esclusivamente il CREATE TABLE IF NOT EXISTS di 0008, verificati colonne e vincolo univoco, zero righe di prova.
+
+## Fase 107 — Immagini Officina / Menù operatore
+- [x] Copertina del prelievo con filtro in basso a destra e 13 nuove illustrazioni tecniche. Verificati i 14 WebP pubblici. Conservati i 15 originali, le altre tre copertine e i pittogrammi.
+- [x] Corrispondenza nel selettore, nell’elenco e nel dettaglio, precedenza della foto personale e ripiego sull’icona per l’erpice rotante. Cache PWA aggiornata solo per gli indirizzi pubblici previsti. Nessuna modifica ad API, dati aziendali, foto personali o schema.
+- [x] Test mirati, suite isolata, TypeScript, build, SW, diff e collaudo visivo per il checkpoint.
+
+Verifiche: 198 test mirati superati; suite generale isolata con 869 superati e 35 facoltativi non eseguiti. Build di produzione provata in Chromium a 360×780 e 390×844 con API simulate: 767 controlli superati, 20 mezzi con 20 immagini distinte, confronto elenco/operatore, dettaglio dell’erpice e foto personale simulata. TypeScript, build, sintassi SW e diff validi.

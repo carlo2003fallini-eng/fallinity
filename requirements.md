@@ -18,7 +18,9 @@ La pulizia autorizzata riguarda esclusivamente l’elenco verificato delle 106 a
 
 ## Immagini dei mezzi in Officina
 
-Le quindici illustrazioni fornite sono le immagini predefinite delle tipologie corrispondenti. Elenco mezzi, dettaglio e Menù operatore devono essere coerenti. La foto personale del singolo mezzo prevale sempre quando disponibile. La rimozione di una foto ripristina l’illustrazione senza creare un nuovo allegato. Nomi, categorie e funzioni del catalogo restano quelli aziendali.
+Le quindici illustrazioni fornite restano le immagini predefinite delle tipologie corrispondenti. Quando il singolo attrezzo è diverso dalla macchina di riferimento della famiglia, mostrare un’illustrazione specifica nello stesso stile, con il mezzo completo e riconoscibile. Elenco mezzi, dettaglio e Menù operatore devono essere coerenti. La foto personale del singolo mezzo prevale sempre quando disponibile. La rimozione di una foto ripristina l’illustrazione senza creare un nuovo allegato. Nomi, categorie e funzioni del catalogo restano quelli aziendali.
+
+In Officina, la copertina del Menù operatore deve rappresentare il prelievo di un ricambio, distinguendosi dalle scorte a scaffale e dalla manutenzione. Mantenere lo stile fotografico scuro, le icone e i testi dell’interfaccia.
 
 ## Icone per rimorchi e attrezzature agricole
 

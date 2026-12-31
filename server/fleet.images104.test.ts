@@ -26,9 +26,11 @@ describe("Illustrazioni mezzi Officina", () => {
   });
   it.each([
     ["Trattore principale 150 CV", "Trattore", "grande"],
-    ["Trattore aziendale 105 CV con caricatore", "Trattore", "piccolo"],
+    ["Trattore aziendale 105 CV", "Trattore", "piccolo"],
+    ["Trattore aziendale 105 CV con caricatore", "Trattore", "trattorePala"],
     ["Serie 900", "Trattore", "medio"],
-    ["Pianale trasporto rotoballe", "Trasporto", "rimorchio"],
+    ["Rimorchio ribaltabile per granella", "Trasporto", "rimorchio"],
+    ["Pianale trasporto rotoballe", "Trasporto", "pianale"],
     ["Aratro per trattore", "Attrezzatura", "aratro"],
     ["Rotopressa", "Fienagione", "pressa"],
     ["Seminatrice di precisione", "Semina", "piantatrice"],
@@ -55,9 +57,10 @@ describe("Illustrazioni mezzi Officina", () => {
   it("non forza un’immagine sbagliata sulle categorie sconosciute", () => {
     expect(render({ nome: "Compressore", categoria: null })).not.toContain("<img");
   });
-  it("ammette solo i 15 percorsi pubblici previsti e non la cartella, gli upload o i dati privati", () => {
+  it("ammette solo i 15 originali e i 13 nuovi percorsi, non la cartella, gli upload o i dati privati", () => {
     const urls = Object.values(MEZZO_IMAGES);
-    expect(new Set(urls).size).toBe(15);
+    expect(new Set(urls).size).toBe(28);
+    expect(urls.filter(url => url.includes('off104-'))).toHaveLength(15);
     const sw = readFileSync("client/public/sw.js", "utf8");
     const sensitive = runInNewContext(`${sw}\nisSensitiveRequest`, {
       URL, self: { location: { href: "https://example.test/sw.js" }, addEventListener() {} },
