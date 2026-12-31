@@ -29,3 +29,7 @@ In Officina e Menù operatore, distinguere a colpo d’occhio i rimorchi di tras
 ## Accessi rapidi personali nella pagina Azienda
 
 Le quattro aree riordinabili restano invariate. Sotto, una griglia compatta ospita Alimentazione come prima scorciatoia fissa e fino a cinque collegamenti diretti alle sottosezioni operative di Azienda più usate dall’utente nell’azienda attiva. Contano le aperture da qualunque percorso, non solo i tocchi sui tasti rapidi. Le posizioni senza storico sono riempite con suggerimenti utili, senza duplicati e sempre nel rispetto degli accessi. Non ripristinare precedenti elementi grafici presenti nello screenshot. La classifica personale si sincronizza tra dispositivi.
+
+## Reparti del mezzo nel Menù operatore
+
+Dopo la scelta del mezzo, proporre solo reparti che contengono almeno un ricambio disponibile pertinente al mezzo. Rispettare le compatibilità registrate sui ricambi e mantenere i materiali comuni; in mancanza di abbinamenti espliciti, distinguere reparti e impieghi specifici da quelli generali. Non confondere mezzi dello stesso marchio o della stessa categoria. Mantenere la selezione coerente anche per famiglie, sottocategorie, articoli, scansione e carrello. Al cambio mezzo azzerare il percorso precedente senza trasferire ricambi non pertinenti o scartare il carrello senza avviso. Indicare quando non ci sono ricambi disponibili senza riproporre tutto il magazzino.

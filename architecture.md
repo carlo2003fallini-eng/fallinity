@@ -33,3 +33,7 @@ Il catalogo condiviso comprende solo sottosezioni operative con rotta stabile, m
 ### Immagini specifiche del Menù operatore
 
 I nomi tecnici hanno priorità sulle categorie generiche: per esempio erpice a dischi e coltivatore non usano più l’aratro, e il rullo non eredita la seminatrice. Le miniature nuove riprendono lo stile da catalogo delle quindici originali. La copertina della funzione operatore è invece fotografica come le altre di Officina, con il prelievo ben visibile nella parte inferiore. Le immagini sono pubbliche e la lista di cache resta esplicita; nessuna modifica a dati dei mezzi, allegati o permessi.
+
+## Ambito dei ricambi in Officina
+
+Il catalogo operatore deriva la pertinenza dai prodotti e dai mezzi attivi della stessa azienda, senza duplicare scorte o scrivere associazioni. La compatibilità esplicita (codice, nome, modello, marca o categoria) precede le indicazioni generiche di reparto e impiego. Il server trasmette i riferimenti ai mezzi, non la nota libera. La gerarchia si costruisce dagli articoli ammessi al momento della scelta, con la stessa funzione usata per l’indice generale. Le associazioni guidano il prelievo ma non certificano l’idoneità tecnica dei ricambi. La conferma ricontrolla il mezzo e i prodotti della sessione in transazione. Nessuna migrazione; cache PWA delle sole risorse pubbliche.

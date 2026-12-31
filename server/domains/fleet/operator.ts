@@ -1,3 +1,5 @@
+import { indiceCompatibilita } from "./compatibility";
+import { pertinente, repartiDaArticoli } from "../../../shared/officinaCatalogo";
 import { eRicambio } from "./parts";
 import { and, asc, eq, isNull, sql } from "drizzle-orm";
 import { getDb } from "../../db";
@@ -11,14 +13,6 @@ import {
 } from "../../../drizzle/schema";
 import { newId, withCreate, type ActorContext } from "../_core";
 import type { ConfermaPrelievoInput } from "./validators";
-
-const REPARTI_PREDEFINITI = [
-  "Elettronica ed elettrico",
-  "Idraulica",
-  "Meccanica",
-  "Motore",
-  "Trasmissione e cambio",
-] as const;
 
 function repartoDaCategoria(categoria: string | null) {
   const value = (categoria ?? "").toLowerCase();
@@ -40,15 +34,17 @@ export function costruisciCatalogoOperatore(
   parts: any[],
   openWork: any[],
 ) {
+  const compatibili = indiceCompatibilita(machines);
   const disponibili = parts
     .filter((part) => eRicambio(part) && Number(part.quantita ?? 0) > 0)
     .map((part) => ({
       id: part.id,
       codice: part.codice,
       nome: part.nome,
-      reparto: part.reparto || repartoDaCategoria(part.categoria),
-      famiglia: part.famiglia || part.categoria || "Ricambi",
-      sottocategoria: part.sottocategoria || null,
+      mezziCompatibili: compatibili(part),
+      reparto: part.reparto?.trim() || repartoDaCategoria(part.categoria),
+      famiglia: part.famiglia?.trim() || part.categoria?.trim() || "Ricambi",
+      sottocategoria: part.sottocategoria?.trim() || null,
       immagineUrl: part.immagineUrl || null,
       quantitaDisponibile: Number(part.quantita ?? 0),
       costoUnitario: part.prezzoUnitario == null ? null : Number(part.prezzoUnitario),
@@ -69,21 +65,7 @@ export function costruisciCatalogoOperatore(
       })),
     }));
 
-  const tuttiReparti = Array.from(new Set([...REPARTI_PREDEFINITI, ...disponibili.map((p) => p.reparto)]));
-  const reparti = tuttiReparti.map((nome) => ({
-    nome,
-    famiglie: Array.from(new Set(disponibili.filter((part) => part.reparto === nome).map((part) => part.famiglia)))
-      .sort((a, b) => a.localeCompare(b, "it"))
-      .map((famiglia) => ({
-        nome: famiglia,
-        sottocategorie: Array.from(new Set(disponibili
-          .filter((part) => part.reparto === nome && part.famiglia === famiglia)
-          .map((part) => part.sottocategoria)
-          .filter(Boolean)))
-          .sort((a, b) => a.localeCompare(b, "it")),
-      })),
-  })).filter((reparto) => reparto.famiglie.length > 0);
-
+  const reparti = repartiDaArticoli(disponibili);
   return { categorie, reparti, articoli: disponibili, interventiAperti: openWork };
 }
 
@@ -115,10 +97,13 @@ export const operatorService = {
 
     try {
       return await db.transaction(async (tx) => {
-        const macchina = await tx.select().from(macchine).where(and(
-          eq(macchine.id, input.macchinaId), eq(macchine.companyId, actor.companyId), isNull(macchine.deletedAt),
-        )).limit(1);
-        if (!macchina[0]) throw new Error("Mezzo non trovato nell’azienda attiva");
+        const parco = await tx.select({
+          id: macchine.id, nome: macchine.nome, codice: macchine.codice,
+          categoria: macchine.categoria, marca: macchine.marca, modello: macchine.modello,
+        }).from(macchine).where(and(eq(macchine.companyId, actor.companyId), isNull(macchine.deletedAt)));
+        const macchina = parco.find(m => m.id === input.macchinaId);
+        if (!macchina) throw new Error("Mezzo non trovato nell’azienda attiva");
+        const compatibili = indiceCompatibilita(parco);
 
         let interventoId = input.interventoId;
         if (interventoId) {
@@ -149,18 +134,18 @@ export const operatorService = {
         let costoTotale = 0;
 
         for (const [prodottoId, quantita] of Array.from(uniqueRows.entries())) {
-          const part = await tx.select().from(prodotti).where(and(
-            eq(prodotti.id, prodottoId), eq(prodotti.companyId, actor.companyId), isNull(prodotti.deletedAt),
-          )).limit(1);
-          if (!part[0] || !eRicambio(part[0])) throw new Error("Ricambio non trovato nel Magazzino dell’azienda attiva");
-
           // Lock della riga: due operatori concorrenti non possono scaricare la stessa giacenza.
           await tx.execute(sql`SELECT id FROM prodotti WHERE id=${prodottoId} AND companyId=${actor.companyId} AND deletedAt IS NULL FOR UPDATE`);
           const freshPart = await tx.select().from(prodotti).where(and(
             eq(prodotti.id, prodottoId), eq(prodotti.companyId, actor.companyId), isNull(prodotti.deletedAt),
           )).limit(1);
-          const disponibile = Number(freshPart[0]?.quantita ?? 0);
-          if (quantita > disponibile) throw new Error(`Giacenza insufficiente per ${part[0].nome}`);
+          const part = freshPart[0];
+          if (!part || !eRicambio(part)) throw new Error("Ricambio non trovato nel Magazzino dell’azienda attiva");
+          if (!pertinente({ mezziCompatibili: compatibili(part) }, macchina.id)) {
+            throw new Error(`${part.nome} non è associato al mezzo selezionato. Controlla la compatibilità in Ricambi.`);
+          }
+          const disponibile = Number(part.quantita ?? 0);
+          if (quantita > disponibile) throw new Error(`Giacenza insufficiente per ${part.nome}`);
           await tx.update(prodotti)
             .set({ quantita: (disponibile - quantita).toFixed(3), ultimoScaricoQuantita: String(quantita), ultimoScaricoAt: new Date() })
             .where(and(eq(prodotti.id, prodottoId), eq(prodotti.companyId, actor.companyId)));
@@ -168,24 +153,24 @@ export const operatorService = {
             eq(prodotti.id, prodottoId), eq(prodotti.companyId, actor.companyId), isNull(prodotti.deletedAt),
           )).limit(1);
           if (!savedPart || Number(savedPart.quantita) !== Number((disponibile - quantita).toFixed(3))) {
-            throw new Error(`Giacenza insufficiente per ${part[0].nome}`);
+            throw new Error(`Giacenza insufficiente per ${part.nome}`);
           }
 
-          const costoUnitario = Number(part[0].prezzoUnitario ?? 0);
+          const costoUnitario = Number(part.prezzoUnitario ?? 0);
           const totaleRiga = costoUnitario * quantita;
           costoTotale += totaleRiga;
-          snapshots.push({ prodottoId, codice: part[0].codice, nome: part[0].nome, quantita, costoUnitario, totale: totaleRiga });
+          snapshots.push({ prodottoId, codice: part.codice, nome: part.nome, quantita, costoUnitario, totale: totaleRiga });
           await tx.insert(movimentiMagazzino).values(withCreate(actor, {
             id: newId(), prodottoId, tipo: "scarico", quantita: String(quantita),
             data: new Date().toISOString().slice(0, 10), dataOra: new Date(),
-            descrizione: `Prelievo Officina per ${macchina[0].nome}`, causale: "officina",
+            descrizione: `Prelievo Officina per ${macchina.nome}`, causale: "officina",
             note: input.idempotencyKey, operatore: actor.userUuid,
           }) as any);
 
           if (interventoId) {
             await tx.insert(interventoRicambi).values(withCreate(actor, {
-              interventoId, ricambioId: null, prodottoId, codiceRicambio: part[0].codice,
-              nomeRicambio: part[0].nome, quantitaRichiesta: String(quantita), quantitaUtilizzata: String(quantita),
+              interventoId, ricambioId: null, prodottoId, codiceRicambio: part.codice,
+              nomeRicambio: part.nome, quantitaRichiesta: String(quantita), quantitaUtilizzata: String(quantita),
               costoUnitario: String(costoUnitario), obbligatorio: false,
             }) as any);
           }

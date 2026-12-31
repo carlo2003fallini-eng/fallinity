@@ -129,7 +129,7 @@ export default function RicambiTab() {
       famiglia: form.famiglia || undefined,
       sottocategoria: form.sottocategoria || undefined,
       immagineUrl: form.immagineUrl || undefined,
-      compatibilita: form.compatibilita || undefined,
+      compatibilita: form.compatibilita.trim() || (editing ? "" : undefined),
       quantitaDisponibile: form.quantitaDisponibile ? Number(form.quantitaDisponibile) : 0,
       sogliaMinima: form.sogliaMinima ? Number(form.sogliaMinima) : 0,
       posizione: form.posizione || undefined,
@@ -252,7 +252,8 @@ export default function RicambiTab() {
               </div>
               <Field label="URL immagine (facoltativo)"><Input value={form.immagineUrl} onChange={(e) => setForm((f) => ({ ...f, immagineUrl: e.target.value }))} placeholder="https://…" className="bg-input border-border text-sm" /></Field>
             </div>
-            <Field label="Compatibilità (mezzi)"><Input value={form.compatibilita} onChange={(e) => setForm((f) => ({ ...f, compatibilita: e.target.value }))} placeholder="Es. Trattori serie X, mietitrebbie…" className="bg-input border-border text-sm" /></Field>
+            <Field label="Compatibilità (mezzi)"><Input value={form.compatibilita} onChange={(e) => setForm((f) => ({ ...f, compatibilita: e.target.value }))} placeholder="Es. T5.105, 6150M" className="bg-input border-border text-sm" /></Field>
+            <p className="text-xs" style={{ color: C.textDim }}>Indica codici, modelli o categorie separati da virgole. Scrivi “Universale” per tutti i mezzi. Se lasci vuoto, il menù usa reparto e tipo di ricambio.</p>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Quantità disponibile"><Input type="number" value={form.quantitaDisponibile} onChange={(e) => setForm((f) => ({ ...f, quantitaDisponibile: e.target.value }))} className="bg-input border-border text-sm" /></Field>
               <Field label="Soglia minima"><Input type="number" value={form.sogliaMinima} onChange={(e) => setForm((f) => ({ ...f, sogliaMinima: e.target.value }))} className="bg-input border-border text-sm" /></Field>

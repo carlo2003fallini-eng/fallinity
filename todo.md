@@ -161,3 +161,10 @@ Verifiche: 44 controlli della build con API simulate a 360×780 e 390×844, tast
 - [x] Test mirati, suite isolata, TypeScript, build, SW, diff e collaudo visivo per il checkpoint.
 
 Verifiche: 198 test mirati superati; suite generale isolata con 869 superati e 35 facoltativi non eseguiti. Build di produzione provata in Chromium a 360×780 e 390×844 con API simulate: 767 controlli superati, 20 mezzi con 20 immagini distinte, confronto elenco/operatore, dettaglio dell’erpice e foto personale simulata. TypeScript, build, sintassi SW e diff validi.
+
+## Fase 108 — Reparti per mezzo in Officina
+- [x] Catalogo filtrato per compatibilità e disponibilità del singolo mezzo. Campo Compatibilità già esistente, senza modificare anagrafiche o schema.
+- [x] Percorso operatore, stato vuoto, cambio mezzo con conferma del carrello, scanner e verifica prima dello scarico; cache PWA aggiornata.
+- [x] Verifiche con parco e ricambi simulati, prove isolate, mobile, TypeScript, build, SW e diff per il checkpoint.
+
+131 test mirati superati; suite generale isolata: 895 superati e 35 facoltativi non eseguiti. Verificati rifiuto senza movimenti, giacenze invariate e conferma idempotente sul mezzo corretto. Catalogo simulato con 20 mezzi e 10 ricambi, 319 controlli in Chromium a 360 e 390 px, inclusi stato vuoto e codice manuale nello scanner; prova aggiuntiva con carrello misto, annullamento e trasferimento dei soli materiali pertinenti. Nessun prelievo su dati reali. La compatibilità gestionale dipende dalla classificazione dei ricambi e non sostituisce la verifica tecnica.
