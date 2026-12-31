@@ -1,0 +1,181 @@
+{
+  "routes": [
+    {
+      "path": "/invito/:token"
+    },
+    {
+      "path": "/"
+    },
+    {
+      "path": "/azienda"
+    },
+    {
+      "path": "/seleziona-azienda"
+    },
+    {
+      "path": "/azienda/nuova"
+    },
+    {
+      "path": "/azienda/fiscale"
+    },
+    {
+      "path": "/account"
+    },
+    {
+      "path": "/account/impostazioni"
+    },
+    {
+      "path": "/account/utenti"
+    },
+    {
+      "path": "/super-admin"
+    },
+    {
+      "path": "/finanza"
+    },
+    {
+      "path": "/finanza/movimenti"
+    },
+    {
+      "path": "/finanza/nuovo"
+    },
+    {
+      "path": "/finanza/nuovo-automatico"
+    },
+    {
+      "path": "/finanza/fatture-acquisite"
+    },
+    {
+      "path": "/finanza/movimento/:documentoId/fattura"
+    },
+    {
+      "path": "/finanza/movimento/:id"
+    },
+    {
+      "path": "/finanza/cashflow"
+    },
+    {
+      "path": "/finanza/proposte"
+    },
+    {
+      "path": "/finanza/budget"
+    },
+    {
+      "path": "/finanza/reintegrazione"
+    },
+    {
+      "path": "/finanza/investimenti"
+    },
+    {
+      "path": "/finanza/scenari"
+    },
+    {
+      "path": "/finanza/analisi"
+    },
+    {
+      "path": "/finanza/report"
+    },
+    {
+      "path": "/finanza/iva"
+    },
+    {
+      "path": "/finanza/impostazioni"
+    },
+    {
+      "path": "/finanza/impostazioni/categorie"
+    },
+    {
+      "path": "/finanza/impostazioni/soggetti"
+    },
+    {
+      "path": "/finanza/impostazioni/centri-costo"
+    },
+    {
+      "path": "/finanza/impostazioni/conti"
+    },
+    {
+      "path": "/finanza/impostazioni/metodi-pagamento"
+    },
+    {
+      "path": "/finanza/impostazioni/regolarizza-storico"
+    },
+    {
+      "path": "/campi"
+    },
+    {
+      "path": "/magazzino/importa-da-fattura"
+    },
+    {
+      "path": "/magazzino"
+    },
+    {
+      "path": "/officina/operatore"
+    },
+    {
+      "path": "/officina/mezzi"
+    },
+    {
+      "path": "/officina/interventi"
+    },
+    {
+      "path": "/officina/ricambi"
+    },
+    {
+      "path": "/officina"
+    },
+    {
+      "path": "/calendario"
+    },
+    {
+      "path": "/report"
+    },
+    {
+      "path": "/ai"
+    },
+    {
+      "path": "/alimentazione/razioni"
+    },
+    {
+      "path": "/alimentazione/distribuzione"
+    },
+    {
+      "path": "/alimentazione/alimenti"
+    },
+    {
+      "path": "/alimentazione/confronto"
+    },
+    {
+      "path": "/alimentazione/analisi"
+    },
+    {
+      "path": "/alimentazione"
+    },
+    {
+      "path": "/stalla/alimentazione"
+    },
+    {
+      "path": "/stalla/dati-latte"
+    },
+    {
+      "path": "/stalla/animali"
+    },
+    {
+      "path": "/stalla/gruppi-demo"
+    },
+    {
+      "path": "/stalla/gruppi/:groupId"
+    },
+    {
+      "path": "/stalla/:sectionId"
+    },
+    {
+      "path": "/stalla"
+    },
+    {
+      "path": "/reintegrazione"
+    },
+    {
+      "path": "/scenario-futuro"
+    }
+  ]
+}

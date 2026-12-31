@@ -110,3 +110,16 @@ Verifiche Fase 100: 19/19 test mirati sfondi/PWA; suite globale, TypeScript, bui
 - [x] Sostituire “Distribuzione e consumi” con “Menù operatore” nella scheda e nei titoli della pagina, inclusi gli stati caricamento/errore/accesso
 - [x] Conservare percorso, immagini, dimensioni, permessi e funzioni; aggiornare PWA e regressioni, verificare test/build e mobile
 Verifiche concluse: 759 test globali superati (12 integrazioni opzionali non riattivate), 22 test UI operatore superati, TypeScript/build/SW/diff validi; scheda e pagina verificate a 390 px. Nessuna modifica a dati, database o operazioni di distribuzione.
+
+## Fase 102 — Super Admin compatto nell’intestazione
+- [x] Verificare repository ripristinato al checkpoint Fase 101 e avviare l’anteprima nel nuovo sistema gestito; preservare file, dati e identità
+- [x] Analizzare header, barra esistente, permessi e navigazione; registrare requisiti e architettura
+- [x] Rimuovere integralmente la barra Super Admin sotto l’header e la query azienda usata solo dalla barra
+- [x] Inserire S.A. accanto alla campanella, solo per Super Admin, con identica destinazione /super-admin e accessibilità touch/tastiera
+- [x] Aggiornare versione shell PWA senza cacheare contenuti sensibili
+- [x] Verificare regressioni ruoli/layout, suite, TypeScript, build, service worker, diff e resa mobile; nessuna modifica a dati/schema/API
+- [x] Preparare versione verificata per checkpoint e mirror GitHub già autorizzato
+
+Verifiche Fase 102: 6 regressioni sul rendering reale del layout per super admin, amministratore aziendale, dipendente, accessi in caricamento/mancanti e pagina /super-admin; 765 test globali superati, 12 integrazioni opzionali non attivate. TypeScript, build, sintassi SW e diff validi. Screenshot autenticati Officina a 360/390 px, Alimentazione a 390 px e Super Admin a 360 px: S.A. accanto alla campanella, barra precedente assente, contenuto e navigazione preservati. Il gestore del pulsante mantiene esattamente navigate('/super-admin'); il clic end-to-end nella sessione browser interattiva non è stato verificato perché tale sessione non era autenticata. Nessuna credenziale richiesta, nessuna modifica ad aziende o permessi.
+
+Adeguamento infrastrutturale della migrazione: server pnpm dev gestito sulla porta 3000, manifest delle 59 rotte esistenti e configurazione branding con copia invariata dell’icona ufficiale. Anteprima e manifest rispondono HTTP 200. Framework, dipendenze, repository e storico preservati.
